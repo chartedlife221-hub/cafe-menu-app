@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140D0A">
+<title>Café Menu Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Manrope:wght@400..800&family=Noto+Kufi+Arabic:wght@500..800&family=Readex+Pro:wght@300..600&display=swap" rel="stylesheet">
+<style>
+@property --amb{syntax:'<color>';inherits:true;initial-value:#6E4128}
+:root{
+  --espresso:#140D0A;--roast:#1D1410;--roast-2:#2A1E18;--roast-3:#382821;
+  --milk:#F7EEE4;--foam:#CDBAA6;--line:rgba(255,236,214,.11);--line-2:rgba(255,236,214,.22);
+  --crema:#EBC48F;--crema-ink:#1A100A;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.35,.5,1);
+  --disp:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp-ar:"Noto Kufi Arabic","Readex Pro",system-ui,sans-serif;
+  --body-ar:"Readex Pro","Noto Kufi Arabic",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--espresso);color:var(--milk);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html[lang=ar] body{font-family:var(--body-ar)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--crema);outline-offset:3px;border-radius:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--crema);color:var(--crema-ink);padding:12px 16px;border-radius:12px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.88}
+.disp:lang(ar){font-family:var(--disp-ar);text-transform:none;letter-spacing:0;line-height:1.25}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;padding:0 max(16px,env(safe-area-inset-left));
+  background:rgba(20,13,10,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--milk);text-decoration:none;min-height:44px}
+.brand-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--crema);color:var(--crema-ink)}
+.brand-name{font-family:var(--disp);font-weight:800;font-size:1.45rem;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.brand-name:lang(ar){font-family:var(--disp-ar);font-size:1.1rem;text-transform:none}
+.brand-sub{color:var(--foam);font-size:.85rem;font-weight:600;padding-inline-start:10px;border-inline-start:1px solid var(--line-2)}
+.top-actions{display:flex;gap:8px}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:transparent;display:grid;place-items:center;transition:background .2s,transform .15s}
+.icon-btn:hover{background:var(--roast-2)}
+.lang{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font-weight:700;font-size:.95rem;transition:background .2s,transform .15s}
+.lang:hover{background:var(--roast-2)}
+.lang:lang(ar),.lang[lang=ar]{font-family:var(--body-ar)}
+.icon-btn:active,.lang:active,.btn:active,.round:active,.opt:active,.mood:active{transform:scale(.95)}
+
+/* ---------- stage ---------- */
+.stage{position:relative;overflow:hidden;--amb:#6E4128;transition:--amb 1.2s var(--ease);
+  background:radial-gradient(120% 70% at 50% 38%, color-mix(in srgb,var(--amb) 62%,transparent) 0%, color-mix(in srgb,var(--amb) 18%,transparent) 45%, transparent 72%), var(--espresso)}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 40% at 50% 100%, rgba(0,0,0,.55), transparent 70%),
+  repeating-linear-gradient(90deg, rgba(255,236,214,.025) 0 1px, transparent 1px 88px)}
+.stage::after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 40%,rgba(255,240,220,.16) 50%,transparent 60%);transform:translateX(-70%);animation:sweep 2.4s .5s var(--ease) both}
+@keyframes sweep{to{transform:translateX(70%)}}
+.track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;max-width:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;padding:18px 20px 8px;min-height:calc(100svh - 64px - 78px)}
+.pile{display:grid;place-items:center;position:relative;min-height:min(118vw,520px)}
+.pile>*{grid-area:1/1;min-width:0}
+.pile{grid-template-columns:minmax(0,1fr)}
+.slide-name{font-size:clamp(4.2rem,19vw,10.5rem);text-align:center;margin:0;align-self:start;padding-top:2vh;
+  background:linear-gradient(180deg,var(--milk) 20%,color-mix(in srgb,var(--amb) 45%,var(--milk)) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  width:100%;overflow-wrap:normal;word-break:keep-all}
+.slide-name:lang(ar){font-size:clamp(2.6rem,12vw,6rem);max-width:none}
+.pile .cup{width:min(60vw,290px);height:auto;position:relative;z-index:1;align-self:end;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-1deg)}}
+.info{display:grid;gap:12px;justify-items:center;text-align:center;max-width:34rem;margin:0 auto;position:relative;z-index:2}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 12px;border-radius:999px;font-size:.82rem;font-weight:700;color:var(--crema);background:rgba(235,196,143,.12);border:1px solid rgba(235,196,143,.35)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--crema);box-shadow:0 0 0 4px rgba(235,196,143,.18)}
+.alt{color:var(--foam);font-size:1.2rem;font-weight:600}
+.alt:lang(ar){font-family:var(--disp-ar);font-weight:700}
+.alt:lang(en){font-family:var(--disp);text-transform:uppercase;font-size:1.5rem;letter-spacing:.02em;line-height:1}
+.tagline{font-size:1.3rem;font-weight:700;margin:0;line-height:1.3}
+.desc{color:var(--foam);margin:0;max-width:52ch}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;border:0;background:var(--crema);color:var(--crema-ink);font-weight:800;font-size:1.02rem;
+  box-shadow:0 10px 30px -8px rgba(235,196,143,.55), inset 0 1px 0 rgba(255,255,255,.5);transition:transform .15s,filter .2s,box-shadow .2s}
+.btn:hover{filter:brightness(1.06);box-shadow:0 14px 36px -8px rgba(235,196,143,.7), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.ghost{background:rgba(247,238,228,.06);color:var(--milk);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn.ghost:hover{background:rgba(247,238,228,.12)}
+.slide.on .slide-name{animation:nameIn 1s var(--ease) both}
+.slide.on .info>*{animation:up .7s var(--ease) both}
+.slide.on .info>*:nth-child(2){animation-delay:.08s}.slide.on .info>*:nth-child(3){animation-delay:.14s}
+.slide.on .info>*:nth-child(4){animation-delay:.2s}.slide.on .info>*:nth-child(5){animation-delay:.26s}
+@keyframes nameIn{from{opacity:0;transform:translateY(40px) scale(.96);letter-spacing:.08em}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.stage-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 20px 26px;position:relative}
+.round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:rgba(20,13,10,.4);display:grid;place-items:center;transition:background .2s,transform .15s}
+.round:hover{background:var(--roast-2)}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.dots{display:flex;gap:2px}
+.dot{width:32px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dot::before{content:"";width:8px;height:8px;border-radius:99px;background:var(--line-2);transition:width .4s var(--ease),background .3s}
+.dot[aria-current=true]::before{width:26px;background:var(--crema)}
+
+/* ---------- sections ---------- */
+.sec{padding:56px 0 8px;max-width:1240px;margin:0 auto}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:0 20px 18px}
+.sec-head h2{font-size:clamp(2.6rem,9vw,4rem);margin:0}
+.sec-head h2:lang(ar){font-size:clamp(1.8rem,6.5vw,2.6rem)}
+.sec-head p{margin:8px 0 0;color:var(--foam);max-width:46ch}
+.arrows{display:none;gap:8px}
+@media (min-width:760px){.arrows{display:flex}}
+
+/* moods */
+.moods{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 20px}
+@media (min-width:640px){.moods{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1080px){.moods{grid-template-columns:repeat(6,1fr)}}
+.mood{position:relative;display:grid;gap:12px;align-content:space-between;text-align:start;min-height:122px;padding:14px;border-radius:22px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--roast-2),var(--roast));transition:transform .2s var(--ease),border-color .3s,background .4s,box-shadow .4s;overflow:hidden}
+.mood:hover{border-color:var(--line-2)}
+.mood .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:var(--mc);background:color-mix(in srgb,var(--mc) 16%,transparent);transition:background .3s,color .3s}
+.mood b{display:block;font-size:1.02rem;line-height:1.25}
+.mood small{display:block;color:var(--foam);font-size:.86rem;margin-top:2px}
+.mood small:lang(ar){font-family:var(--body-ar)}
+.mood[aria-pressed=true]{border-color:var(--mc);background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 26%,var(--roast-2)),var(--roast));box-shadow:0 18px 40px -18px var(--mc)}
+.mood[aria-pressed=true] .ic{background:var(--mc);color:var(--crema-ink)}
+.mood[aria-pressed=true]::after{content:"";position:absolute;inset-inline-end:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--mc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%231A100A' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.mood-out{padding-top:18px}
+
+/* rails + cards */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;scrollbar-width:none;scroll-padding-inline:20px}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 212px;scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;text-align:start;padding:0;border-radius:26px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,var(--roast-2)) 0%,var(--roast) 62%);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--line-2);box-shadow:0 24px 40px -24px color-mix(in srgb,var(--c) 80%,transparent)}
+.card:active{transform:scale(.97)}
+.card-art{display:grid;place-items:center;height:210px;padding-top:10px;background:radial-gradient(60% 55% at 50% 58%,color-mix(in srgb,var(--c) 55%,transparent),transparent 72%)}
+.card-art .cup{height:196px;width:auto;transition:transform .5s var(--spring)}
+.card:hover .card-art .cup{transform:translateY(-6px) rotate(-3deg) scale(1.04)}
+.card-body{display:grid;gap:3px;padding:14px 16px 18px;align-content:start}
+.card-name{font-weight:800;font-size:1.06rem;line-height:1.25}
+.card-alt{color:var(--foam);font-size:.9rem}
+.card-alt:lang(ar){font-family:var(--body-ar)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(247,238,228,.08);color:var(--milk);border:1px solid var(--line-2)}
+.tag-new{background:rgba(140,203,235,.14);border-color:rgba(140,203,235,.45);color:#BFE3F5}
+.tag-seasonal{background:rgba(235,196,143,.14);border-color:rgba(235,196,143,.45);color:var(--crema)}
+.tag-best{background:rgba(232,131,90,.14);border-color:rgba(232,131,90,.45);color:#F4B497}
+.card.in{animation:cardIn .55s var(--ease) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.96)}}
+
+/* posters */
+.poster{flex:0 0 min(80vw,310px);min-height:420px;scroll-snap-align:start;position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;text-align:start;padding:22px;border:0;border-radius:30px;overflow:hidden;
+  background:linear-gradient(200deg,var(--p2) 0%,var(--p1) 100%);transition:transform .35s var(--ease)}
+.poster:hover{transform:translateY(-6px) rotate(-.6deg)}
+.poster:active{transform:scale(.97)}
+.poster::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 50% at 70% 70%,rgba(255,255,255,.22),transparent 70%),linear-gradient(180deg,transparent 45%,rgba(20,13,10,.82) 100%);pointer-events:none}
+.poster-name{position:relative;z-index:1;display:block;width:100%;font-size:3.6rem;overflow-wrap:normal;color:var(--milk);margin:0;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.poster-name:lang(ar){font-size:2.1rem}
+.poster .cup{position:absolute;inset-inline-end:-18px;bottom:58px;height:250px;width:auto;z-index:0;transform:rotate(6deg);transition:transform .6s var(--spring)}
+.poster:hover .cup{transform:rotate(0) translateY(-8px)}
+.poster-foot{position:relative;z-index:1;display:grid;gap:10px;justify-items:start}
+.poster-foot p{margin:0;font-weight:700;font-size:1.05rem;max-width:20ch;line-height:1.3}
+.pill-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--milk);color:var(--crema-ink);font-weight:800;font-size:.95rem}
+
+/* menu */
+.menu-tools{position:sticky;top:64px;z-index:20;padding:10px 20px 12px;background:rgba(20,13,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.search{position:relative;max-width:560px}
+.search svg{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);color:var(--foam);pointer-events:none}
+.search input{width:100%;height:52px;border-radius:16px;border:1px solid var(--line-2);background:var(--roast-2);color:var(--milk);font:inherit;font-size:1rem;padding:0 16px;padding-inline-start:48px;transition:border-color .2s,box-shadow .2s}
+.search input::placeholder{color:#A8957F}
+.search input:focus{outline:none;border-color:var(--crema);box-shadow:0 0 0 4px rgba(235,196,143,.18)}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:10px}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font-weight:700;font-size:.95rem;color:var(--foam);transition:background .25s,color .25s,border-color .25s}
+.cat:hover{color:var(--milk)}
+.cat[aria-pressed=true]{background:var(--milk);color:var(--espresso);border-color:var(--milk)}
+.list{display:grid;gap:10px;padding:18px 20px 0}
+@media (min-width:860px){.list{grid-template-columns:1fr 1fr}}
+.row{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:14px;padding:10px;padding-inline-end:16px;border-radius:22px;border:1px solid var(--line);background:var(--roast);text-align:start;transition:background .25s,border-color .25s,transform .2s}
+.row:hover{background:var(--roast-2);border-color:var(--line-2)}
+.row:active{transform:scale(.98)}
+.row-art{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 70% at 50% 60%,color-mix(in srgb,var(--c) 55%,var(--roast-2)),var(--roast-2))}
+.row-art .cup{height:72px;width:auto}
+.row-name{font-weight:800;font-size:1.04rem;line-height:1.25}
+.row .tags{margin-top:6px}
+.chev{color:var(--foam)}
+.row.in{animation:cardIn .45s var(--ease) both;animation-delay:calc(var(--i) * 30ms)}
+.empty{padding:28px 20px;color:var(--foam);text-align:center}
+
+/* vote */
+.vote-box{margin:0 20px;padding:28px 22px;border-radius:30px;border:1px solid var(--line-2);position:relative;overflow:hidden;
+  background:radial-gradient(90% 120% at 100% 0%,rgba(235,196,143,.22),transparent 60%),var(--roast)}
+.vote-box h2{font-size:clamp(2.2rem,8vw,3.4rem);margin:0 0 8px}
+.vote-box h2:lang(ar){font-size:clamp(1.6rem,6vw,2.2rem)}
+.vote-box p{color:var(--foam);margin:0 0 18px;max-width:48ch}
+.vote-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.thanks{display:flex;align-items:center;gap:10px;font-weight:700}
+.thanks .tick{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--crema);color:var(--crema-ink)}
+.link-btn{background:none;border:0;color:var(--crema);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 6px}
+footer{max-width:1240px;margin:0 auto;padding:40px 20px 60px;color:#A8957F;font-size:.86rem}
+
+/* ---------- sheet ---------- */
+.backdrop{position:fixed;inset:0;z-index:60;background:rgba(8,5,4,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+.backdrop.open{opacity:1}
+.sheet{position:fixed;z-index:70;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:94svh;overflow-y:auto;overscroll-behavior:contain;border-radius:30px 30px 0 0;background:var(--roast);
+  border:1px solid var(--line-2);border-bottom:0;transform:translateY(105%);transition:transform .55s var(--spring);box-shadow:0 -30px 80px rgba(0,0,0,.5)}
+.sheet.open{transform:none}
+@media (min-width:760px){.sheet{bottom:24px;border-radius:30px;border-bottom:1px solid var(--line-2);max-height:calc(100svh - 48px)}}
+.sheet-stage{position:relative;display:grid;place-items:center;padding:26px 20px 8px;min-height:300px;
+  background:radial-gradient(70% 80% at 50% 62%,color-mix(in srgb,var(--c) 62%,transparent),transparent 72%),linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,var(--roast)),var(--roast))}
+.sheet-stage .cup{height:280px;width:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.4))}
+.grab{position:absolute;top:10px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:var(--line-2)}
+.close{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,13,10,.55);display:grid;place-items:center;backdrop-filter:blur(8px)}
+.close:hover{background:rgba(20,13,10,.8)}
+.sheet-body{display:grid;gap:18px;padding:8px 22px 0}
+.sheet-body h2{font-size:clamp(2.6rem,11vw,3.6rem);margin:0}
+.sheet-body h2:lang(ar){font-size:2rem}
+.sheet-body .tags{margin:0 0 10px}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.meter{display:grid;gap:8px;padding:12px 14px;border-radius:18px;background:var(--roast-2);border:1px solid var(--line)}
+.meter-top{display:flex;justify-content:space-between;gap:8px;font-size:.88rem}
+.meter-top span:first-child{color:var(--foam)}
+.meter-top b{font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.bar i{height:6px;border-radius:9px;background:var(--line-2)}
+.bar i.on{background:var(--crema)}
+.contains{margin:0;color:var(--foam);font-size:.94rem}
+.contains strong{color:var(--milk)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:800;font-size:1rem;padding:0;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:48px;padding:6px 16px;border-radius:16px;border:1px solid var(--line-2);background:transparent;font-weight:700;font-size:.95rem;display:grid;justify-items:center;line-height:1.2;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.opt small{font-weight:600;font-size:.75rem;color:var(--foam)}
+.opt:hover{border-color:var(--foam)}
+.opt[aria-pressed=true]{background:var(--milk);color:var(--espresso);border-color:var(--milk)}
+.opt[aria-pressed=true] small{color:#5B4A3E}
+.sheet-cta{position:sticky;bottom:0;margin:4px -22px 0;padding:16px 22px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(29,20,16,0),var(--roast) 32%)}
+.sheet-cta .btn{width:100%;min-height:58px;font-size:1.08rem}
+
+/* ---------- cashier card ---------- */
+.cashier{position:fixed;inset:0;z-index:80;background:#FFFDF9;color:#140D0A;display:flex;flex-direction:column;overflow-y:auto;opacity:0;transform:scale(1.04);transition:opacity .3s,transform .45s var(--spring)}
+.cashier.open{opacity:1;transform:none}
+.cashier .tipbar{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px;background:#140D0A;color:var(--crema);font-weight:700;font-size:.95rem}
+.cashier .inner{flex:1;display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;padding:20px 20px 10px;max-width:640px;margin:0 auto;width:100%}
+.cashier .hello{font-size:1.15rem;font-weight:700;color:#4A3A30}
+.cashier .cup{height:min(30svh,240px);width:auto;color:#3A2A22}
+.cashier .big{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(3rem,13vw,5.6rem);line-height:.9;margin:4px 0 0}
+.cashier .big-ar{font-family:var(--disp-ar);font-weight:800;font-size:clamp(1.8rem,8vw,2.8rem);line-height:1.3}
+.cashier .mods{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.cashier .mods span{padding:8px 14px;border-radius:999px;border:2px solid #140D0A;font-weight:800;font-size:1.02rem}
+.cashier .pos{margin-top:10px;font-weight:700;font-size:.92rem;color:#4A3A30;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cashier .done{margin:10px auto calc(20px + env(safe-area-inset-bottom));min-height:56px;min-width:min(90vw,360px);border-radius:999px;border:0;background:#140D0A;color:#FFFDF9;font-weight:800;font-size:1.1rem}
+
+/* ---------- cup ---------- */
+.cup{display:block;overflow:visible}
+.cup .liq,.cup .ice,.cup .cream,.cup .steam path{transform-box:view-box}
+.pour .liq{animation:fill 1.3s var(--ease) both}
+@keyframes fill{from{transform:translateY(var(--h))}}
+.pour .ice{animation:drop .9s .45s cubic-bezier(.3,1.45,.5,1) both}
+@keyframes drop{from{transform:translateY(-150px);opacity:0}}
+.pour .cream{transform-origin:100px 44px;animation:puff .7s 1.05s var(--spring) both}
+@keyframes puff{from{transform:scale(.15);opacity:0}}
+.steam path{animation:rise 3.6s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.2s}.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}35%{opacity:1}100%{transform:translateY(-18px);opacity:0}}
+
+/* ---------- real photos + film ---------- */
+.photo{display:block;width:100%;height:100%;object-fit:cover}
+.slide.media{position:relative;overflow:hidden;align-content:end;padding-bottom:20px}
+.slide-media{position:absolute;inset:0;z-index:0;overflow:hidden}
+.slide-media video,.slide-media img{width:100%;height:100%;object-fit:cover;display:block}
+.slide-media::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,13,10,.35) 0%,rgba(20,13,10,0) 22%,rgba(20,13,10,0) 40%,rgba(20,13,10,.78) 70%,var(--espresso) 100%)}
+.slide.media .info{justify-items:start;text-align:start;margin:0;max-width:40rem}
+.slide.media .actions{justify-content:flex-start}
+.slide.media .slide-name{text-align:start;padding:0;background:linear-gradient(180deg,#fff 30%,var(--crema) 140%);-webkit-background-clip:text;background-clip:text;font-size:clamp(3.6rem,17vw,9rem);text-shadow:none;filter:drop-shadow(0 4px 24px rgba(0,0,0,.45))}
+.slide.media .slide-name:lang(ar){font-size:clamp(2.4rem,11vw,5.5rem)}
+.slide.media .desc{color:#E3D3C1}
+.slide.on .kb{animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1.14) translate(1.5%,1%)}to{transform:scale(1)}}
+.slide.media.on .slide-media video{animation:filmIn 1.6s var(--ease) both}
+@keyframes filmIn{from{transform:scale(1.08);filter:brightness(.4)}}
+.card.has-photo .card-art{padding:0;background:var(--roast-2);overflow:hidden}
+.card.has-photo .photo{transition:transform 1.2s var(--ease)}
+.card.has-photo:hover .photo{transform:scale(1.07)}
+.row-art .photo{border-radius:18px}
+.poster.has-photo{background:var(--roast)}
+.poster-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.poster.has-photo:hover .poster-photo{transform:scale(1.06)}
+.poster.has-photo::before{background:linear-gradient(180deg,rgba(20,13,10,.65) 0%,transparent 35%,transparent 50%,rgba(20,13,10,.9) 100%)}
+.sheet-stage.has-media{padding:0;min-height:0;height:min(52svh,400px);overflow:hidden;background:var(--roast-2)}
+.sheet-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sheet-stage.has-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,10,.35),transparent 30%,transparent 65%,var(--roast));pointer-events:none}
+.sheet-stage .grab,.sheet-stage .close{z-index:2}
+.cashier .cash-photo{width:min(60vw,240px);height:min(30svh,240px);object-fit:cover;border-radius:24px;box-shadow:0 16px 40px -16px rgba(0,0,0,.45)}
+.film{position:relative;margin:0 20px;border-radius:32px;overflow:hidden;min-height:560px;display:grid;align-content:end;border:1px solid var(--line)}
+.film-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,10,.1) 0%,rgba(20,13,10,0) 35%,rgba(20,13,10,.85) 75%,var(--espresso) 100%)}
+.film-copy{position:relative;z-index:1;display:grid;gap:10px;justify-items:start;padding:28px 24px}
+.film-copy h2{font-size:clamp(3rem,12vw,5rem);margin:0;color:#fff}
+.film-copy h2:lang(ar){font-size:clamp(2rem,8vw,3rem)}
+.film-name{margin:0;font-weight:800;font-size:1.3rem}
+.film-sub{margin:0 0 8px;color:#E3D3C1;max-width:46ch}
+.btn{text-decoration:none}
+@media (min-width:900px){
+  .film{margin:0 40px;min-height:520px;align-content:center}
+  .film::after{background:linear-gradient(90deg,var(--espresso) 0%,rgba(20,13,10,.85) 32%,rgba(20,13,10,0) 65%)}
+  .film-copy{max-width:520px;padding:48px}
+  .film .film-media{inset:0 0 0 30%;width:70%}
+  .slide.media{grid-template-columns:minmax(0,1fr);align-content:end;padding-bottom:40px}
+  .slide.media .slide-media::after{background:linear-gradient(90deg,var(--espresso) 0%,rgba(20,13,10,.75) 35%,rgba(20,13,10,0) 65%),linear-gradient(0deg,var(--espresso),transparent 30%)}
+  .slide.media .slide-name{font-size:clamp(5rem,8vw,8.5rem)}
+}
+@media (min-width:900px){
+  .slide{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;align-content:center;gap:40px;padding:30px max(40px,calc((100vw - 1240px)/2)) 10px;min-height:min(760px,calc(100svh - 64px - 78px))}
+  .pile{order:2;min-height:560px}
+  .pile .cup{width:380px}
+  .slide-name{align-self:start;font-size:clamp(6rem,10vw,10.5rem)}
+  .pile .cup{width:340px}
+  .info{justify-items:start;text-align:start;margin:0}
+  .actions{justify-content:flex-start}
+  .sec-head,.moods,.list,.menu-tools{padding-inline:40px}
+  .rail{padding-inline:40px;scroll-padding-inline:40px}
+  .vote-box{margin:0 40px;padding:40px}
+  footer{padding-inline:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu" data-t="skip">Skip to menu</a>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="10" rx="6" ry="8.2" transform="rotate(30 10 10)" stroke="currentColor" stroke-width="2"/><path d="M6.5 4.5c3 2.5 4 8 7 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <span class="brand-name" data-brand></span>
+    <span class="brand-sub" data-t="brandSub"></span>
+  </a>
+  <div class="top-actions">
+    <button class="icon-btn" id="searchBtn" type="button" data-ta="searchL"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/><path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="lang" id="langBtn" type="button"></button>
+  </div>
+</header>
+
+<main id="top">
+  <h1 class="sr" data-t="h1"></h1>
+
+  <section class="stage" id="stage" aria-roledescription="carousel" data-tl="stageL">
+    <div class="track" id="track"></div>
+    <div class="stage-ctrl">
+      <button class="round" type="button" data-stage="-1" data-ta="prev"><svg class="flip" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="dots" id="dots"></div>
+      <button class="round" type="button" id="playBtn"></button>
+      <button class="round" type="button" data-stage="1" data-ta="next"><svg class="flip" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </section>
+
+  <section class="sec" id="moods" aria-labelledby="moodTitle">
+    <div class="sec-head"><div><h2 class="disp" id="moodTitle" data-t="moodTitle"></h2><p data-t="moodSub"></p></div></div>
+    <div class="moods" id="moodGrid"></div>
+    <div class="mood-out"><div class="rail" id="moodRail" aria-live="polite"></div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="bestTitle">
+    <div class="sec-head"><div><h2 class="disp" id="bestTitle" data-t="best"></h2><p data-t="bestSub"></p></div>
+      <div class="arrows"><button class="round" type="button" data-step="-1" data-for="bestRail" data-ta="prev"><svg class="flip" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="round" type="button" data-step="1" data-for="bestRail" data-ta="next"><svg class="flip" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+    <div class="rail" id="bestRail"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="seasonTitle">
+    <div class="sec-head"><div><h2 class="disp" id="seasonTitle" data-t="seasonal"></h2><p data-t="seasonalSub"></p></div>
+      <div class="arrows"><button class="round" type="button" data-step="-1" data-for="posterRail" data-ta="prev"><svg class="flip" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="round" type="button" data-step="1" data-for="posterRail" data-ta="next"><svg class="flip" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+    <div class="rail" id="posterRail"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="pairTitle">
+    <div class="film pair">
+      <video class="film-media" muted playsinline loop preload="none" poster="media/cheesecake.jpg" src="media/cheesecake.mp4"></video>
+      <div class="film-copy">
+        <h2 class="disp" id="pairTitle" data-t="pairTitle"></h2>
+        <p class="film-name" id="pairName"></p>
+        <p class="film-sub" id="pairLine"></p>
+        <button class="btn" type="button" data-open="caramel-cheesecake" data-t="pairCta"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="madeTitle">
+    <div class="film made">
+      <video class="film-media" muted playsinline loop preload="none" poster="media/barista.jpg" src="media/barista.mp4"></video>
+      <div class="film-copy">
+        <h2 class="disp" id="madeTitle" data-t="madeTitle"></h2>
+        <p class="film-sub" data-t="madeSub"></p>
+        <a class="btn ghost" href="#menu" data-t="madeCta"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="menu" aria-labelledby="menuTitle">
+    <div class="sec-head"><div><h2 class="disp" id="menuTitle" data-t="menu"></h2><p data-t="menuSub"></p></div></div>
+    <div class="menu-tools">
+      <div class="search">
+        <label class="sr" for="search" data-t="searchL"></label>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/><path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" autocomplete="off" data-tp="searchPh">
+      </div>
+      <div class="cats" id="cats" role="group"></div>
+    </div>
+    <div class="list" id="list"></div>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+
+  <section class="sec" aria-labelledby="voteTitle">
+    <div class="vote-box">
+      <h2 class="disp" id="voteTitle" data-t="rewardsQ"></h2>
+      <p data-t="rewardsSub"></p>
+      <div class="vote-row" id="voteRow"></div>
+    </div>
+  </section>
+
+  <footer><p data-t="footer"></p></footer>
+</main>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName" hidden></div>
+<div class="cashier" id="cashier" role="dialog" aria-modal="true" aria-labelledby="cashName" hidden></div>
+
+<script>
+/* ============================================================
+   HOW TO SWAP IN THE REAL MENU
+   1. Replace the DRINKS list below. Each drink has:
+      - id, en, ar: a unique id and the names in English and Arabic
+      - pos: the name exactly as it appears on the till (MICROS) screen
+      - cat: hot | iced | blended | tea | nocoffee
+      - tags: any of best, new, seasonal
+      - featured: true to show it on the big opening stage
+      - moods, sweet (0-5), caf (0-5), milk, coffee, cream
+      - desc, line, contains: text in { en, ar }
+      - poster: two colours for seasonal posters
+      - look: colours for the drawn glass (used until real photos exist)
+   2. Change BRAND and SIZES to the company's real name and cup sizes.
+   3. Hook track() to your analytics to count scans, views and votes.
+   ============================================================ */
+
+const BRAND = { en: "Your Café", ar: "مقهاك" };
+
+const SIZES = [
+  { id: "s", en: "Small",   ar: "صغير",  oz: 12 },
+  { id: "m", en: "Regular", ar: "وسط",   oz: 16 },
+  { id: "l", en: "Large",   ar: "كبير",  oz: 20 }
+];
+
+const M = "media/";   // folder for photos and videos
+
+const DRINKS = [
+  { id:"espresso", en:"Espresso", ar:"إسبريسو", pos:"ESPRESSO", cat:"hot",
+    tags:["best"], featured:true, moods:["wake"], sweet:0, caf:5, milk:false, coffee:true,
+    desc:{en:"A short, rich shot with a thick golden crema. The heart of every coffee here.", ar:"شوت قصير وغني مع كريما ذهبية كثيفة. أساس كل قهوة عندنا."},
+    line:{en:"Slow evenings start here.", ar:"المساء الهادئ يبدأ من هنا."},
+    contains:{en:"None", ar:"لا شيء"}, image:M+"espresso-bar.jpg", video:M+"espresso.mp4", still:M+"espresso.jpg",
+    look:{vessel:"hot", top:"#6B3A1E", bottom:"#2A140A", foam:"#C98A4B", foamH:8} },
+  { id:"orange-cold-brew", en:"Orange Thyme Cold Brew", ar:"كولد برو بالبرتقال والزعتر", pos:"ORANGE COLD BREW", cat:"iced",
+    tags:["new"], featured:true, moods:["cool","light","wake"], sweet:1, caf:4, milk:false, coffee:true,
+    desc:{en:"Cold brew over ice with fresh orange and a sprig of thyme. Bright, crisp and not too sweet.", ar:"كولد برو على الثلج مع برتقال طازج وغصن زعتر. منعش وخفيف وحلاوته قليلة."},
+    line:{en:"Sunshine, poured over ice.", ar:"شمس صافية على الثلج."},
+    contains:{en:"None", ar:"لا شيء"}, image:M+"orange-cold-brew.jpg",
+    look:{vessel:"iced", top:"#9A4A1E", bottom:"#4A1E0A", clear:true} },
+  { id:"hazelnut-cold-brew", en:"Hazelnut Cold Brew", ar:"كولد برو بالبندق", pos:"HAZELNUT COLD BREW", cat:"iced",
+    tags:["new"], moods:["wake","cool"], sweet:2, caf:5, milk:true, coffee:true,
+    desc:{en:"Slow-steeped cold brew with hazelnut and a float of sweet cream.", ar:"كولد برو منقوع ببطء مع البندق وطبقة من الكريمة الحلوة."},
+    line:{en:"Slow coffee, fast mornings.", ar:"قهوة بطيئة لصباح سريع."},
+    contains:{en:"Milk. May contain tree nuts", ar:"حليب. قد يحتوي على مكسرات"}, look:{vessel:"iced", top:"#7A4A2C", bottom:"#3F2416", cloud:"#EAD8BF"}, poster:["#8A5530","#24130A"] },
+  { id:"saffron-latte", en:"Saffron Cardamom Latte", ar:"لاتيه الزعفران والهيل", pos:"SAFFRON LATTE", cat:"hot",
+    tags:["new","seasonal"], moods:["cozy","sweet"], sweet:3, caf:3, milk:true, coffee:true,
+    desc:{en:"Espresso and steamed milk with saffron and cardamom. Warm, golden and fragrant.", ar:"إسبريسو وحليب مبخر مع الزعفران والهيل. دافئ وذهبي وفواح."},
+    line:{en:"Warm spice from home.", ar:"دفء البهارات من البيت."},
+    contains:{en:"Milk", ar:"حليب"}, look:{vessel:"hot", top:"#E2B45A", bottom:"#B97E36", foam:"#F7EBD3"}, poster:["#C9862E","#4A2508"] },
+  { id:"pistachio-latte", en:"Iced Pistachio Latte", ar:"آيس لاتيه الفستق", pos:"ICED PISTACHIO LATTE", cat:"iced",
+    tags:["seasonal"], moods:["sweet","cool"], sweet:4, caf:3, milk:true, coffee:true,
+    desc:{en:"Espresso, cold milk and pistachio sauce over ice. Nutty, creamy and cool.", ar:"إسبريسو وحليب بارد وصوص الفستق على الثلج. مكسرات وكريمي وبارد."},
+    line:{en:"Nutty, creamy, cold.", ar:"فستق، كريمي، بارد."},
+    contains:{en:"Milk, tree nuts", ar:"حليب، مكسرات"}, look:{vessel:"iced", top:"#A9BF73", bottom:"#E9E2C8", cloud:"#7C5434"}, poster:["#7E9B4A","#1E2C0E"] },
+  { id:"date-caramel-blended", en:"Date & Caramel Blended", ar:"تمر وكراميل مثلج", pos:"DATE CARAMEL BLENDED", cat:"blended",
+    tags:["seasonal"], moods:["sweet","cool"], sweet:5, caf:2, milk:true, coffee:true, cream:true,
+    desc:{en:"Dates, caramel, coffee and milk blended with ice, finished with cream and date syrup.", ar:"تمر وكراميل وقهوة وحليب مخلوطة مع الثلج، مع كريمة ودبس التمر."},
+    line:{en:"Kuwait's favourite fruit, blended.", ar:"أحلى تمر، بنكهة باردة."},
+    contains:{en:"Milk", ar:"حليب"}, look:{vessel:"blended", top:"#A0703F", bottom:"#6E4527", foam:"#FAF3E8", drizzle:"#5E3418"}, poster:["#9C5A2B","#2E1406"] },
+  { id:"spanish-latte", en:"Iced Spanish Latte", ar:"آيس سبانش لاتيه", pos:"ICED SPANISH LATTE", cat:"iced",
+    tags:["best"], moods:["sweet","cool","wake"], sweet:4, caf:3, milk:true, coffee:true,
+    desc:{en:"Espresso over cold milk, sweetened with condensed milk. Smooth, creamy and sweet.", ar:"إسبريسو فوق حليب بارد مع حليب مكثف محلى. ناعم وكريمي وحلو."},
+    contains:{en:"Milk", ar:"حليب"}, look:{vessel:"iced", top:"#8B5A36", bottom:"#EFE3D2", cloud:"#F6EDE0"} },
+  { id:"iced-caramel-latte", en:"Iced Caramel Latte", ar:"آيس كراميل لاتيه", pos:"ICED CARAMEL LATTE", cat:"iced",
+    tags:["best"], featured:true, image:M+"iced-latte-cup.jpg", video:M+"iced-pour.mp4", still:M+"iced-pour.jpg",
+    line:{en:"Watch it swirl. Then sip.", ar:"شوفه يتمازج، وبعدين اشرب."}, moods:["sweet","cool"], sweet:4, caf:3, milk:true, coffee:true,
+    desc:{en:"Espresso, cold milk and caramel sauce over ice. Sweet with a buttery finish.", ar:"إسبريسو وحليب بارد وصوص كراميل على الثلج. حلو بلمسة زبدية."},
+    contains:{en:"Milk", ar:"حليب"}, look:{vessel:"iced", top:"#C08A55", bottom:"#ECDCC4", cloud:"#7A4A2A"} },
+  { id:"vanilla-latte", en:"Vanilla Cream Latte", ar:"لاتيه فانيلا بالكريمة", pos:"VANILLA CREAM LATTE", cat:"hot",
+    tags:["best"], featured:true, moods:["sweet","cozy"], sweet:4, caf:3, milk:true, coffee:true, cream:true,
+    image:M+"cream-latte-cup.jpg", video:M+"cream-latte.mp4", still:M+"cream-latte.jpg", focus:"50% 35%",
+    line:{en:"Your cozy corner, in a glass.", ar:"ركنك الدافي، في كوب."},
+    desc:{en:"Espresso with steamed milk and vanilla, crowned with whipped cream. Soft, warm and sweet.", ar:"إسبريسو مع حليب مبخر وفانيلا، وفوقه كريمة مخفوقة. ناعم ودافئ وحلو."},
+    contains:{en:"Milk", ar:"حليب"}, look:{vessel:"hot", top:"#C9A27A", bottom:"#8E5F3D", foam:"#F4EADC"} },
+  { id:"mocha-blended", en:"Mocha Blended", ar:"موكا مثلجة", pos:"MOCHA BLENDED", cat:"blended",
+    tags:["best"], moods:["sweet","cool"], sweet:5, caf:2, milk:true, coffee:true, cream:true,
+    desc:{en:"Coffee, chocolate and milk blended with ice, topped with whipped cream.", ar:"قهوة وشوكولاتة وحليب مخلوطة مع الثلج، وفوقها كريمة مخفوقة."},
+    contains:{en:"Milk", ar:"حليب"}, look:{vessel:"blended", top:"#8C5A40", bottom:"#5E3626", foam:"#FBF5EC", drizzle:"#3E2216"} },
+  { id:"cappuccino", en:"Cappuccino", ar:"كابتشينو", pos:"CAPPUCCINO", cat:"hot",
+    tags:["best"], moods:["wake","cozy"], sweet:1, caf:4, milk:true, coffee:true,
+    desc:{en:"Espresso with steamed milk and a thick layer of foam. Bold and airy.", ar:"إسبريسو مع حليب مبخر وطبقة رغوة كثيفة. قوي وخفيف."},
+    contains:{en:"Milk", ar:"حليب"}, look:{vessel:"hot", top:"#B4835A", bottom:"#6E4429", foam:"#F2E6D6", foamH:24} },
+  { id:"americano", en:"Americano", ar:"أمريكانو", pos:"AMERICANO", cat:"hot",
+    tags:[], moods:["wake"], sweet:0, caf:5, milk:false, coffee:true,
+    desc:{en:"Espresso topped with hot water. Clean, strong and simple.", ar:"إسبريسو مع ماء حار. صافي وقوي وبسيط."},
+    contains:{en:"None", ar:"لا شيء"}, image:M+"americano.jpg", look:{vessel:"hot", top:"#4A2A1C", bottom:"#24130B", foam:"#9C6A43", foamH:5} },
+  { id:"iced-americano", en:"Iced Americano", ar:"آيس أمريكانو", pos:"ICED AMERICANO", cat:"iced",
+    tags:[], moods:["wake","cool","light"], sweet:0, caf:5, milk:false, coffee:true,
+    desc:{en:"Espresso and cold water over ice. Crisp and refreshing.", ar:"إسبريسو وماء بارد على الثلج. منعش وخفيف."},
+    contains:{en:"None", ar:"لا شيء"}, look:{vessel:"iced", top:"#5A3522", bottom:"#2A160D", clear:true} },
+  { id:"cortado", en:"Cortado", ar:"كورتادو", pos:"CORTADO", cat:"hot",
+    tags:[], moods:["wake","cozy"], sweet:0, caf:4, milk:true, coffee:true,
+    desc:{en:"Espresso cut with an equal splash of warm milk. Short, strong and smooth.", ar:"إسبريسو مع كمية مساوية من الحليب الدافئ. قصير وقوي وناعم."},
+    contains:{en:"Milk", ar:"حليب"}, image:M+"espresso-glass.jpg", look:{vessel:"hot", top:"#C29466", bottom:"#7E5032", foam:"#E9D9C3", foamH:12} },
+  { id:"iced-matcha", en:"Iced Matcha Latte", ar:"آيس ماتشا لاتيه", pos:"ICED MATCHA LATTE", cat:"nocoffee",
+    tags:[], moods:["light","nocoffee","cool"], sweet:2, caf:2, milk:true, coffee:false,
+    desc:{en:"Japanese green tea powder whisked with cold milk over ice. Earthy and smooth.", ar:"مسحوق الشاي الأخضر الياباني مع حليب بارد على الثلج. ناعم وطعمه طبيعي."},
+    contains:{en:"Milk", ar:"حليب"}, look:{vessel:"iced", top:"#86AE4E", bottom:"#EEF0DC"} },
+  { id:"chai-latte", en:"Chai Tea Latte", ar:"تشاي لاتيه", pos:"CHAI LATTE", cat:"tea",
+    tags:[], moods:["cozy","nocoffee","sweet"], sweet:3, caf:2, milk:true, coffee:false,
+    desc:{en:"Black tea with cinnamon, ginger and clove, mixed with steamed milk.", ar:"شاي أسود مع القرفة والزنجبيل والقرنفل، مع حليب مبخر."},
+    contains:{en:"Milk", ar:"حليب"}, look:{vessel:"hot", top:"#C08B55", bottom:"#8A5530", foam:"#F1E3CF"} },
+  { id:"hibiscus-tea", en:"Hibiscus Berry Iced Tea", ar:"شاي الكركديه والتوت المثلج", pos:"HIBISCUS ICED TEA", cat:"tea",
+    tags:["new"], moods:["light","nocoffee","cool"], sweet:2, caf:1, milk:false, coffee:false,
+    desc:{en:"Hibiscus and mixed berry tea, shaken over ice. Tangy, bright and light.", ar:"شاي الكركديه والتوت مع الثلج. منعش وحامض خفيف."},
+    contains:{en:"None", ar:"لا شيء"}, look:{vessel:"iced", top:"#E0486F", bottom:"#86183A", clear:true} },
+  { id:"hot-chocolate", en:"Hot Chocolate", ar:"شوكولاتة ساخنة", pos:"HOT CHOCOLATE", cat:"nocoffee",
+    tags:[], moods:["cozy","sweet","nocoffee"], sweet:5, caf:1, milk:true, coffee:false,
+    desc:{en:"Rich chocolate with steamed milk and a soft cap of foam.", ar:"شوكولاتة غنية مع حليب مبخر ورغوة ناعمة."},
+    contains:{en:"Milk", ar:"حليب"}, look:{vessel:"hot", top:"#6A3B26", bottom:"#3E1F13", foam:"#F5ECE2", foamH:16} },
+  { id:"mango-iced-tea", en:"Mango Mint Iced Tea", ar:"شاي مثلج بالمانجو والنعناع", pos:"MANGO ICED TEA", cat:"tea",
+    tags:["new"], moods:["light","cool","nocoffee"], sweet:3, caf:1, milk:false, coffee:false,
+    desc:{en:"Black tea shaken with mango and fresh mint over ice. Fruity, cold and light.", ar:"شاي أسود مع المانجو والنعناع الطازج على الثلج. فواكه وبارد وخفيف."},
+    contains:{en:"None", ar:"لا شيء"}, image:M+"mango-tea.jpg", look:{vessel:"iced", top:"#F0A72E", bottom:"#C2701A", clear:true} },
+  { id:"earl-grey", en:"Earl Grey Tea", ar:"شاي إيرل غراي", pos:"EARL GREY", cat:"tea",
+    tags:[], moods:["light","nocoffee","cozy"], sweet:0, caf:2, milk:false, coffee:false,
+    desc:{en:"Black tea with bergamot. Light, floral and calming.", ar:"شاي أسود مع البرغموت. خفيف وزهري ومريح."},
+    contains:{en:"None", ar:"لا شيء"}, look:{vessel:"hot", top:"#B0682F", bottom:"#6E3A18", clear:true} },
+  { id:"caramel-cheesecake", en:"Caramel Cheesecake", ar:"تشيز كيك بالكراميل", pos:"CARAMEL CHEESECAKE", cat:"dessert", food:true,
+    tags:[], moods:["sweet"], sweet:4, caf:0, milk:true, coffee:false,
+    desc:{en:"Baked cheesecake with whipped cream and a pool of warm caramel. Great with an espresso.", ar:"تشيز كيك مخبوز مع كريمة مخفوقة وصوص كراميل دافئ. رائع مع الإسبريسو."},
+    line:{en:"The best thing to have with your coffee.", ar:"أحلى شي مع قهوتك."},
+    contains:{en:"Milk, egg, gluten", ar:"حليب، بيض، جلوتين"}, image:M+"cheesecake.jpg", video:M+"cheesecake.mp4", still:M+"cheesecake.jpg",
+    look:{vessel:"hot", top:"#C98A3E", bottom:"#8A5520"} }
+];
+
+const MOODS = [
+  { id:"sweet",    c:"#E9A56E", en:"Something sweet", ar:"أبي شي حلو",      icon:'<path d="M10 17C3 12 2 8 5 5.5 7.5 3.5 10 5 10 7c0-2 2.5-3.5 5-1.5 3 2.5 2 6.5-5 11.5Z" fill="currentColor"/>' },
+  { id:"wake",     c:"#F2C65C", en:"Wake me up",      ar:"صحصحني",          icon:'<path d="M11 2 4 11h5l-1 7 7-9h-5l1-7Z" fill="currentColor"/>' },
+  { id:"cool",     c:"#8CCBEB", en:"Cool me down",    ar:"أبي شي بارد",     icon:'<path d="M10 2v16M3.5 6l13 8M16.5 6l-13 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' },
+  { id:"cozy",     c:"#E8835A", en:"Cozy and warm",   ar:"شي دافي",         icon:'<path d="M7 17c-2-2 2-4 0-6s2-4 0-6M13 17c-2-2 2-4 0-6s2-4 0-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/>' },
+  { id:"light",    c:"#B7DC86", en:"Light and fresh", ar:"شي خفيف ومنعش",   icon:'<path d="M10 2l1.8 6.2L18 10l-6.2 1.8L10 18l-1.8-6.2L2 10l6.2-1.8L10 2Z" fill="currentColor"/>' },
+  { id:"nocoffee", c:"#E295BD", en:"No coffee today", ar:"بدون قهوة اليوم", icon:'<path d="M4 16C4 8 10 3 17 3c0 7-5 13-13 13Zm0 0 7-7" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" fill="none"/>' }
+];
+
+const CATS = ["all","hot","iced","blended","tea","nocoffee","dessert"];
+
+const UI = {
+  en: {
+    h1:"Café menu with pictures", skip:"Skip to menu", brandSub:"Menu", langBtn:"العربية", searchL:"Search the menu",
+    stageL:"Featured drinks", slideOf:"{i} of {n}", prev:"Previous", next:"Next",
+    show:"Show the cashier", details:"Details",
+    tag:{best:"Best seller",new:"New",seasonal:"Seasonal"},
+    moodTitle:"What's your mood?", moodSub:"Pick a feeling and we'll pick the drinks.",
+    best:"Best sellers", bestSub:"What most people order here.",
+    seasonal:"Seasonal", seasonalSub:"Here for a limited time.", tryIt:"See this drink",
+    menu:"Full menu", menuSub:"Every drink, with a picture and its name in English and Arabic.", searchPh:"Search, e.g. latte or لاتيه",
+    cat:{all:"All",hot:"Hot coffee",iced:"Iced coffee",blended:"Blended",tea:"Tea",nocoffee:"No coffee",dessert:"Desserts"},
+    empty:'No drink matches "{q}". Try a shorter word.',
+    rewardsQ:"Would you collect points?", rewardsSub:"We're thinking about a rewards program. Tell us if you'd use it.",
+    yes:"Yes, I'd use it", no:"Not for me", thanks:"Thanks, your answer is counted.", change:"Change answer",
+    sweetness:"Sweetness", caffeine:"Caffeine", ofFive:"{n} of 5", size:"Size", milkL:"Milk", sugarL:"Sweetness", iceL:"Ice", extras:"Extra shot",
+    shot:"Add a shot", noShot:"No", creamL:"Whipped cream", withCream:"With cream", noCream:"No whipped cream", contains:"Contains", close:"Close",
+    milk:{full:"Full fat",low:"Low fat",oat:"Oat",almond:"Almond"}, sugar:{less:"Less sweet",reg:"Regular",more:"Extra sweet"}, ice:{less:"Less ice",reg:"Regular ice"},
+    hello:"Hi! I'd like:", done:"Done", posLabel:"POS", tip:"Turn your screen toward the cashier",
+    pause:"Pause video", play:"Play video",
+    madeTitle:"Made your way", madeSub:"Pick your size, milk and sweetness. We turn it into a card you can show at the counter, so nothing gets lost in translation.", madeCta:"Browse the menu",
+    pairTitle:"Pair it with", pairCta:"See the dessert",
+    footer:"Template preview. Drink names, pictures, sizes and options are placeholders, to be replaced with the real menu."
+  },
+  ar: {
+    h1:"منيو المقهى بالصور", skip:"انتقل إلى المنيو", brandSub:"المنيو", langBtn:"English", searchL:"ابحث في المنيو",
+    stageL:"مشروبات مميزة", slideOf:"{i} من {n}", prev:"السابق", next:"التالي",
+    show:"اعرضه على الكاشير", details:"التفاصيل",
+    tag:{best:"الأكثر طلباً",new:"جديد",seasonal:"موسمي"},
+    moodTitle:"شنو مزاجك اليوم؟", moodSub:"اختر إحساسك، ونختار لك المشروب.",
+    best:"الأكثر طلباً", bestSub:"اللي يطلبه أغلب الناس هنا.",
+    seasonal:"موسمي", seasonalSub:"متوفر لفترة محدودة.", tryIt:"شوف المشروب",
+    menu:"المنيو كامل", menuSub:"كل المشروبات مع صورة واسمها بالعربي والإنجليزي.", searchPh:"ابحث، مثل لاتيه أو latte",
+    cat:{all:"الكل",hot:"قهوة حارة",iced:"قهوة باردة",blended:"مثلجات",tea:"شاي",nocoffee:"بدون قهوة",dessert:"حلويات"},
+    empty:'ما في مشروب يطابق "{q}". جرّب كلمة أقصر.',
+    rewardsQ:"تجمع نقاط لو عندنا مكافآت؟", rewardsSub:"نفكر في برنامج مكافآت. قول لنا إذا راح تستخدمه.",
+    yes:"إيه، أستخدمه", no:"لا، ما أحتاجه", thanks:"شكراً، انحسب جوابك.", change:"غيّر جوابك",
+    sweetness:"الحلاوة", caffeine:"الكافيين", ofFive:"{n} من 5", size:"الحجم", milkL:"الحليب", sugarL:"السكر", iceL:"الثلج", extras:"شوت إضافي",
+    shot:"أضف شوت", noShot:"لا", creamL:"كريمة مخفوقة", withCream:"مع كريمة", noCream:"بدون كريمة", contains:"يحتوي على", close:"إغلاق",
+    milk:{full:"كامل الدسم",low:"قليل الدسم",oat:"شوفان",almond:"لوز"}, sugar:{less:"سكر أقل",reg:"عادي",more:"سكر زيادة"}, ice:{less:"ثلج أقل",reg:"ثلج عادي"},
+    hello:"مرحبا! أبي:", done:"تم", posLabel:"POS", tip:"وجّه الشاشة للكاشير",
+    pause:"إيقاف الفيديو", play:"تشغيل الفيديو",
+    madeTitle:"على كيفك", madeSub:"اختر الحجم والحليب والسكر، ونحوّل طلبك إلى بطاقة تعرضها على الكاشير، بدون أي سوء فهم.", madeCta:"تصفّح المنيو",
+    pairTitle:"معاها أحلى", pairCta:"شوف الحلى",
+    footer:"نسخة تجريبية. أسماء المشروبات والصور والأحجام والخيارات مؤقتة، وتُستبدل بالمنيو الحقيقي."
+  }
+};
+
+/* ---------- state + helpers ---------- */
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+let lang = store.get("lang") || ((navigator.language||"").toLowerCase().startsWith("ar") ? "ar" : "en");
+let mood = "sweet", cat = "all", query = "", uid = 0;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const t = () => UI[lang];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const name = d => d[lang], other = d => d[lang === "en" ? "ar" : "en"], olang = () => lang === "en" ? "ar" : "en";
+const byId = id => DRINKS.find(d => d.id === id);
+const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+function track(event, data){ /* Connect to analytics here, e.g. gtag("event", event, data) */
+  try{ (window.dataLayer = window.dataLayer || []).push({ event, ...data }); }catch(e){}
+}
+function mix(a, b, k){
+  const p = parseInt(a.slice(1),16), q = parseInt(b.slice(1),16);
+  const ch = s => Math.round(((p >> s) & 255) * (1 - k) + ((q >> s) & 255) * k);
+  return "#" + ((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1);
+}
+const ICON = {
+  cup:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7h10v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7Z" stroke="currentColor" stroke-width="2"/><path d="M14 8.5h1.5a2 2 0 0 1 0 4H14" stroke="currentColor" stroke-width="2"/><path d="M7 2.5c-.6.8.6 1.7 0 2.5M10.5 2.5c-.6.8.6 1.7 0 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  chev:'<svg class="flip chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  close:'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  tick:'<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+function photo(d, cls = "photo"){
+  return `<img class="${cls}" src="${esc(d.image)}" alt="" loading="lazy" decoding="async"${d.focus ? ` style="object-position:${d.focus}"` : ""}>`;
+}
+const art = (d, o) => d.image ? photo(d) : cupSVG(d, o);
+
+/* ---------- the drawn glass (used until real photos exist) ---------- */
+function cupSVG(d, o = {}){
+  const L = d.look, v = L.vessel, hot = v === "hot", bl = v === "blended", iced = v === "iced";
+  const id = "g" + (++uid), lite = !!o.lite;
+  const outer = hot ? "M44 96 L156 96 L148 214 Q145 234 124 234 L76 234 Q55 234 52 214 Z" : "M50 44 L150 44 L135 236 Q134 242 127 242 L73 242 Q66 242 65 236 Z";
+  const inner = hot ? "M50 101 L150 101 L143 212 Q141 228 125 228 L75 228 Q59 228 57 212 Z" : "M55 49 L145 49 L132 226 L68 226 Z";
+  const top = hot ? 112 : bl ? 60 : 80, bot = hot ? 228 : 226, H = bot - top;
+  const wall = y => hot ? 50 + (y - 101) * 7 / 111 : 55 + (y - 49) * 13 / 177;
+  const half = 100 - wall(top);
+  const fh = L.foam ? (L.foamH || (hot ? 12 : 0)) : 0;
+  const blur = lite ? "" : ` filter="url(#${id}b)"`, blur2 = lite ? "" : ` filter="url(#${id}d)"`;
+  const surf = fh ? mix(L.foam, "#ffffff", .3) : mix(L.top, "#ffffff", .22);
+  const cold = iced || bl;
+  let s = `<svg class="cup${o.pour && !lite ? " pour" : ""}" viewBox="-12 -34 224 300" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(L.top, "#ffffff", .08)}"/><stop offset=".5" stop-color="${L.top}"/><stop offset="1" stop-color="${mix(L.bottom, "#000000", .2)}"/></linearGradient>
+    <linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".22" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".16" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".02"/><stop offset=".84" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".24"/></linearGradient>
+    <radialGradient id="${id}sa" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></radialGradient>
+    <clipPath id="${id}c"><path d="${inner}"/></clipPath>
+    ${lite ? "" : `<filter id="${id}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter><filter id="${id}d" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter>`}
+  </defs>`;
+  // light glow + contact shadow
+  s += `<ellipse cx="100" cy="${hot ? 238 : 244}" rx="${hot ? 84 : 66}" ry="16" fill="${L.top}" opacity="${lite ? .25 : .6}"${blur}/>`;
+  s += `<ellipse cx="100" cy="${hot ? 240 : 245}" rx="${hot ? 74 : 52}" ry="${lite ? 5 : 7}" fill="#000" opacity="${lite ? .3 : .5}"${blur2}/>`;
+  if (hot){
+    s += `<ellipse cx="100" cy="236" rx="84" ry="13" fill="currentColor" fill-opacity=".12"/><ellipse cx="100" cy="233" rx="84" ry="11" fill="url(#${id}sa)" stroke="currentColor" stroke-opacity=".28" stroke-width="1.3"/><ellipse cx="100" cy="233" rx="40" ry="5" fill="none" stroke="currentColor" stroke-opacity=".18"/>`;
+    s += `<path d="M151 118 C186 116 188 172 146 188" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="10" stroke-linecap="round"/><path d="M153 122 C180 122 182 166 149 182" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>`;
+  }
+  if (cold && !lite || cold && L.straw !== false) s += `<path d="M120 ${bl ? -30 : -16} L103 206" stroke="${L.straw || "#EDE3D6"}" stroke-width="9" stroke-linecap="round" opacity=".92"/><path d="M118 ${bl ? -28 : -14} L102 200" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>`;
+  // liquid
+  s += `<g clip-path="url(#${id}c)"><g class="liq" style="--h:${H + 6}px">`;
+  s += `<rect x="40" y="${top}" width="120" height="${H + 12}" fill="url(#${id}l)" opacity="${L.clear ? .86 : 1}"/>`;
+  if (L.cloud) s += `<g${blur} opacity=".9"><ellipse cx="90" cy="${top + H * .5}" rx="30" ry="24" fill="${L.cloud}"/><ellipse cx="114" cy="${top + H * .74}" rx="26" ry="20" fill="${L.cloud}"/><ellipse cx="96" cy="${top + H * .9}" rx="34" ry="12" fill="${L.cloud}" opacity=".7"/></g>`;
+  if (fh) s += `<rect x="40" y="${top}" width="120" height="${fh}" fill="${L.foam}"/><rect x="40" y="${top + fh - 3}" width="120" height="6" fill="${L.foam}" opacity=".55"${blur2}/>`;
+  s += `<rect x="40" y="${top}" width="120" height="${H + 12}" fill="url(#${id}s)"/>`;
+  if (!lite && L.clear) s += `<rect x="64" y="${top + 8}" width="12" height="${H - 24}" rx="6" fill="#fff" opacity=".12"/>`;
+  s += `<ellipse cx="100" cy="${top}" rx="${half}" ry="${hot ? 7 : 5}" fill="${surf}"/>`;
+  if (hot && fh >= 12) s += `<path d="M0 4.5C-10 -1 -8.5 -6.5 -3.8 -5.6 -1.6 -5.2 -.4 -3.6 0 -2.2 .4 -3.6 1.6 -5.2 3.8 -5.6 8.5 -6.5 10 -1 0 4.5Z" transform="translate(100 ${top}) scale(2.4 .95)" fill="${mix(L.top, L.foam, .2)}" opacity=".85"/>`;
+  s += `</g>`;
+  if (iced){
+    s += `<g class="ice">`;
+    [[74, top + 8, -12], [106, top + 2, 10], [124, top + 30, -6], [88, top + 36, 7], [72, top + 66, 15], [110, top + 64, -10]].forEach(([x, y, r]) => {
+      s += `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><path d="M-8 -9H5" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/></g>`;
+    });
+    s += `</g>`;
+  }
+  s += `</g>`;
+  // glass body
+  s += `<path d="${outer}" fill="url(#${id}g)" stroke="currentColor" stroke-opacity=".34" stroke-width="1.5"/>`;
+  if (!hot) s += `<path d="M68 226 L132 226 L131 236 Q130 240 127 240 L73 240 Q70 240 69 236Z" fill="#fff" fill-opacity=".12"/>`;
+  s += hot
+    ? `<path d="M57 110 L63 206" stroke="#fff" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/><path d="M142 112 L137 200" stroke="#fff" stroke-opacity=".16" stroke-width="2.5" stroke-linecap="round"/>`
+    : `<path d="M61 58 L74 222" stroke="#fff" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/><path d="M72 60 L82 196" stroke="#fff" stroke-opacity=".2" stroke-width="1.5" stroke-linecap="round"/><path d="M140 60 L129 214" stroke="#fff" stroke-opacity=".18" stroke-width="2.5" stroke-linecap="round"/>`;
+  if (cold && !lite) [[70,122,2.3],[129,152,1.9],[80,184,1.6],[123,108,2.6],[95,208,1.7],[134,190,1.4],[76,98,1.4],[112,176,1.2]].forEach(([x,y,r]) =>
+    s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".5"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .35}" fill="#fff" opacity=".9"/>`);
+  s += `<ellipse cx="100" cy="${hot ? 96 : 44}" rx="${hot ? 56 : 50}" ry="${hot ? 6 : 5.5}" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.6"/>`;
+  if (bl){
+    if (d.cream || L.foam) s += `<g class="cream"><path d="M54 44 C50 28 66 22 74 26 C76 10 94 4 104 14 C112 2 136 10 132 26 C144 24 152 36 146 44 Z" fill="${L.foam || "#FBF5EC"}"/><path d="M60 40 C70 34 86 38 96 33 C108 28 122 34 140 38" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="3"/>${L.drizzle ? `<path d="M62 32 Q74 20 88 30 T114 26 T140 32" fill="none" stroke="${L.drizzle}" stroke-width="3.6" stroke-linecap="round"/>` : ""}</g>`;
+    s += `<path d="M48 44 Q48 -2 100 -4 Q152 -2 152 44 Z" fill="url(#${id}g)" stroke="currentColor" stroke-opacity=".3" stroke-width="1.4"/><path d="M62 30 Q66 10 88 4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><rect x="46" y="42" width="108" height="6" rx="3" fill="currentColor" fill-opacity=".2"/>`;
+  }
+  if (hot && !lite) s += `<g class="steam" fill="none" stroke="#F7EEE4" stroke-width="5" stroke-linecap="round" opacity=".45"${blur2}><path d="M84 86 C76 68 94 60 86 38"/><path d="M106 88 C114 68 98 58 108 34"/><path d="M126 86 C120 72 132 64 126 50"/></g>`;
+  return s + `</svg>`;
+}
+
+/* ---------- pieces ---------- */
+function tagsHTML(d){
+  return d.tags.length ? `<span class="tags">${d.tags.map(k => `<span class="tag tag-${k}">${esc(t().tag[k])}</span>`).join("")}</span>` : "";
+}
+function cardHTML(d, i = 0, anim = false){
+  return `<button class="card${anim ? " in" : ""}${d.image ? " has-photo" : ""}" type="button" data-open="${d.id}" style="--c:${d.look.top};--i:${i}">
+    <span class="card-art">${art(d, { lite:true })}</span>
+    <span class="card-body"><span class="card-name">${esc(name(d))}</span><span class="card-alt" lang="${olang()}">${esc(other(d))}</span>${tagsHTML(d)}</span>
+  </button>`;
+}
+function posterHTML(d){
+  const [p1, p2] = d.poster || [d.look.top, d.look.bottom];
+  return `<button class="poster${d.image ? " has-photo" : ""}" type="button" data-open="${d.id}" style="--p1:${p1};--p2:${p2}">
+    ${d.image ? photo(d, "poster-photo") : ""}
+    <span class="poster-name disp fit" lang="${lang}">${esc(name(d))}</span>
+    ${d.image ? "" : cupSVG(d, { lite:true })}
+    <span class="poster-foot"><p>${esc((d.line || d.desc)[lang])}</p><span class="pill-cta">${esc(t().tryIt)} ${ICON.chev}</span></span>
+  </button>`;
+}
+
+/* ---------- stage ---------- */
+const FEATURED = DRINKS.filter(d => d.featured);
+let active = -1, autoplay = !reduced, autoTimer = null, io = null;
+const poured = new Set();
+const amb = d => (d.poster ? mix(d.poster[0], d.look.top, .4) : d.look.top);
+function renderStage(){
+  const T = t(), n = FEATURED.length;
+  $("#track").innerHTML = FEATURED.map((d, i) => `
+    <article class="slide${d.video || d.image ? " media" : ""}" role="group" aria-roledescription="slide" aria-label="${esc(fmt(T.slideOf, { i: i + 1, n }))}: ${esc(name(d))}" data-i="${i}">
+      ${d.video ? `<div class="slide-media"><video muted playsinline loop preload="${i ? "none" : "auto"}" poster="${esc(d.still || d.image)}" src="${esc(d.video)}"${d.focus ? ` style="object-position:${d.focus}"` : ""}></video></div>`
+        : d.image ? `<div class="slide-media">${photo(d, "kb")}</div>`
+        : `<div class="pile"><p class="slide-name disp fit" lang="${lang}" aria-hidden="true">${esc(name(d))}</p><div class="cup-slot">${cupSVG(d)}</div></div>`}
+      <div class="info">
+        ${d.video || d.image ? `<p class="slide-name disp fit" lang="${lang}" aria-hidden="true">${esc(name(d))}</p>` : ""}
+        ${d.tags.filter(k => k !== "best").slice(0, 1).map(k => `<span class="chip"><i></i>${esc(T.tag[k])}</span>`).join("") || `<span class="chip"><i></i>${esc(T.tag.best)}</span>`}
+        <h2 class="sr">${esc(name(d))}</h2>
+        <div class="alt" lang="${olang()}">${esc(other(d))}</div>
+        <p class="tagline">${esc((d.line || d.desc)[lang])}</p>
+        <p class="desc">${esc(d.desc[lang])}</p>
+        <div class="actions">
+          <button class="btn" type="button" data-cashier="${d.id}">${ICON.cup}${esc(T.show)}</button>
+          <button class="btn ghost" type="button" data-open="${d.id}">${esc(T.details)}</button>
+        </div>
+      </div>
+    </article>`).join("");
+  $("#dots").innerHTML = FEATURED.map((d, i) => `<button class="dot" type="button" data-go="${i}" aria-label="${esc(fmt(T.slideOf, { i: i + 1, n }))}"></button>`).join("");
+  poured.clear();
+  const keep = Math.max(active, 0); active = -1;
+  io?.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(+e.target.dataset.i); }), { root: $("#track"), threshold: .6 });
+  $$(".slide").forEach(s => io.observe(s));
+  goTo(keep, true);
+}
+function fit(root = document){
+  root.querySelectorAll(".fit").forEach(el => {
+    el.style.fontSize = "";
+    let px = parseFloat(getComputedStyle(el).fontSize), guard = 40;
+    while (el.scrollWidth > el.clientWidth + 1 && px > 24 && guard--){ px -= 3; el.style.fontSize = px + "px"; }
+  });
+}
+function setActive(i){
+  if (i === active) return;
+  active = i;
+  const d = FEATURED[i];
+  $("#stage").style.setProperty("--amb", amb(d));
+  $$(".slide").forEach((s, k) => s.classList.toggle("on", k === i));
+  $$(".dot").forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+  const slot = $$(".slide")[i].querySelector(".cup-slot");
+  if (slot && !poured.has(i)){ poured.add(i); slot.innerHTML = cupSVG(d, { pour:true }); }
+  syncVideos();
+}
+let paused = reduced;
+function syncVideos(){
+  $$(".slide video").forEach((v, k) => {
+    if (k === active && !paused){ v.preload = "auto"; const pr = v.play(); pr?.catch?.(() => {}); }
+    else v.pause();
+  });
+  const b = $("#playBtn"); if (b){ b.setAttribute("aria-label", paused ? t().play : t().pause); b.innerHTML = paused ? PLAY : PAUSE; b.hidden = !FEATURED[active]?.video; }
+}
+const PLAY = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6Z" fill="currentColor"/></svg>';
+const PAUSE = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor"/></svg>';
+function goTo(i, instant){
+  const n = FEATURED.length; i = ((i % n) + n) % n;
+  const tr = $("#track"), sl = $$(".slide")[i]; if (!sl) return;
+  const rtl = document.documentElement.dir === "rtl";
+  const left = rtl ? sl.offsetLeft - (tr.scrollWidth - tr.clientWidth) : sl.offsetLeft;
+  tr.scrollTo({ left, behavior: instant || reduced ? "auto" : "smooth" });
+  if (instant) setActive(i);
+}
+function startAuto(){ stopAuto(); if (autoplay) autoTimer = setInterval(() => { if (!document.hidden) goTo(active + 1); }, 8000); }
+function stopAuto(){ clearInterval(autoTimer); autoTimer = null; }
+function userTook(){ autoplay = false; stopAuto(); }
+
+/* ---------- moods, rails, menu, vote ---------- */
+function renderMoods(anim){
+  $("#moodGrid").innerHTML = MOODS.map(m => `<button class="mood" type="button" data-mood="${m.id}" aria-pressed="${m.id === mood}" style="--mc:${m.c}">
+    <span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${m.icon}</svg></span>
+    <span><b>${esc(m[lang])}</b><small lang="${olang()}">${esc(m[olang()])}</small></span></button>`).join("");
+  $("#moodRail").innerHTML = DRINKS.filter(d => d.moods.includes(mood)).map((d, i) => cardHTML(d, i, anim)).join("");
+  if (anim) $("#moodRail").scrollTo({ left: 0 });
+}
+function renderRails(){
+  $("#bestRail").innerHTML = DRINKS.filter(d => d.tags.includes("best")).map(d => cardHTML(d)).join("");
+  $("#posterRail").innerHTML = DRINKS.filter(d => d.tags.includes("seasonal") || (d.tags.includes("new") && d.poster)).map(posterHTML).join("");
+}
+function renderTabs(){
+  $("#cats").innerHTML = CATS.map(c => `<button class="cat" type="button" data-cat="${c}" aria-pressed="${c === cat}">${esc(t().cat[c])}</button>`).join("");
+  $("#cats").setAttribute("aria-label", t().menu);
+}
+function renderMenu(anim){
+  const q = query.trim().toLowerCase();
+  const list = DRINKS.filter(d => (cat === "all" || (cat === "nocoffee" ? !d.coffee && !d.food : d.cat === cat))
+    && (!q || [d.en, d.ar, d.pos].some(s => s.toLowerCase().includes(q))));
+  $("#list").innerHTML = list.map((d, i) => `<button class="row${anim ? " in" : ""}" type="button" data-open="${d.id}" style="--c:${d.look.top};--i:${i}">
+    <span class="row-art">${art(d, { lite:true })}</span>
+    <span><span class="row-name">${esc(name(d))}</span><span class="card-alt" lang="${olang()}" style="display:block">${esc(other(d))}</span>${tagsHTML(d)}</span>
+    ${ICON.chev}</button>`).join("");
+  const e = $("#empty"); e.hidden = !!list.length; e.textContent = list.length ? "" : fmt(t().empty, { q: query.trim() });
+}
+function renderVote(){
+  const v = store.get("rewardsVote"), T = t();
+  $("#voteRow").innerHTML = v
+    ? `<span class="thanks" role="status"><span class="tick">${ICON.tick}</span>${esc(T.thanks)}</span><button class="link-btn" type="button" data-vote="">${esc(T.change)}</button>`
+    : `<button class="btn" type="button" data-vote="yes">${esc(T.yes)}</button><button class="btn ghost" type="button" data-vote="no">${esc(T.no)}</button>`;
+}
+function applyLang(){
+  const h = document.documentElement, T = t();
+  h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
+  $$("[data-t]").forEach(el => el.textContent = T[el.dataset.t]);
+  $$("[data-tp]").forEach(el => el.placeholder = T[el.dataset.tp]);
+  $$("[data-ta]").forEach(el => el.setAttribute("aria-label", T[el.dataset.ta]));
+  $$("[data-tl]").forEach(el => el.setAttribute("aria-label", T[el.dataset.tl]));
+  $("[data-brand]").textContent = BRAND[lang];
+  const lb = $("#langBtn"); lb.textContent = T.langBtn; lb.lang = lang === "en" ? "ar" : "en";
+  renderStage(); renderMoods(false); renderRails(); renderTabs(); renderMenu(false); renderVote();
+  const ck = byId("caramel-cheesecake"); $("#pairName").textContent = name(ck); $("#pairLine").textContent = ck.desc[lang];
+  fit();
+}
+
+/* ---------- drink sheet ---------- */
+let current = null, choice = {}, lastFocus = null;
+function defaults(d){
+  return { size:"m", milk: d.milk ? "full" : null, sugar: d.sweet ? "reg" : null, ice: d.look.vessel === "iced" ? "reg" : null, shot:false, cream: d.cream ? true : null };
+}
+function meter(label, n){
+  return `<div class="meter"><div class="meter-top"><span>${esc(label)}</span><b>${esc(fmt(t().ofFive, { n }))}</b></div><span class="bar" aria-hidden="true">${[1,2,3,4,5].map(k => `<i class="${k <= n ? "on" : ""}"></i>`).join("")}</span></div>`;
+}
+function optGroup(key, label, opts){
+  return `<fieldset><legend>${esc(label)}</legend><div class="opts">${opts.map(([val, text, sub]) =>
+    `<button class="opt" type="button" data-key="${key}" data-val="${val}" aria-pressed="${String(choice[key]) === String(val)}">${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ""}</button>`).join("")}</div></fieldset>`;
+}
+function renderSheet(){
+  const d = current, T = t();
+  let opts = d.food ? "" : optGroup("size", T.size, SIZES.map(s => [s.id, s[lang], `${s.oz} oz`]));
+  if (d.milk && !d.food) opts += optGroup("milk", T.milkL, Object.entries(T.milk));
+  if (d.sweet && !d.food) opts += optGroup("sugar", T.sugarL, Object.entries(T.sugar));
+  if (d.look.vessel === "iced") opts += optGroup("ice", T.iceL, Object.entries(T.ice));
+  if (d.coffee) opts += optGroup("shot", T.extras, [[false, T.noShot], [true, T.shot]]);
+  if (d.cream) opts += optGroup("cream", T.creamL, [[true, T.withCream], [false, T.noCream]]);
+  $("#sheet").innerHTML = `
+    <div class="sheet-stage${d.video || d.image ? " has-media" : ""}" style="--c:${d.look.top}">
+      ${d.video ? `<video class="sheet-media" muted playsinline loop autoplay poster="${esc(d.image || d.still)}" src="${esc(d.video)}"${d.focus ? ` style="object-position:${d.focus}"` : ""}></video>` : d.image ? photo(d, "sheet-media") : cupSVG(d, { pour:true })}
+      <span class="grab" aria-hidden="true"></span>
+      <button class="close" type="button" data-close aria-label="${esc(T.close)}">${ICON.close}</button>
+    </div>
+    <div class="sheet-body">
+      <div>${tagsHTML(d)}
+        <h2 class="disp" id="sheetName" lang="${lang}">${esc(name(d))}</h2>
+        <div class="alt" lang="${olang()}" style="margin-top:6px">${esc(other(d))}</div></div>
+      <p class="desc">${esc(d.desc[lang])}</p>
+      <div class="meters">${meter(T.sweetness, d.sweet)}${d.food ? "" : meter(T.caffeine, d.caf)}</div>
+      <p class="contains"><strong>${esc(T.contains)}:</strong> ${esc(d.contains[lang])}</p>
+      ${opts}
+      <div class="sheet-cta"><button class="btn" type="button" data-cashier="${d.id}" data-keep="1">${ICON.cup}${esc(T.show)}</button></div>
+    </div>`;
+}
+function openSheet(id){
+  current = byId(id); if (!current) return;
+  choice = defaults(current); lastFocus = document.activeElement; stopAuto();
+  renderSheet();
+  const s = $("#sheet"), b = $("#backdrop");
+  s.hidden = b.hidden = false; s.scrollTop = 0;
+  document.documentElement.style.overflow = "hidden";
+  requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.add("open"); b.classList.add("open"); }));
+  setTimeout(() => s.querySelector("[data-close]")?.focus({ preventScroll:true }), 80);
+  track("drink_view", { drink:id });
+}
+function closeSheet(){
+  const s = $("#sheet"), b = $("#backdrop");
+  if (s.hidden) return;
+  s.classList.remove("open"); b.classList.remove("open");
+  document.documentElement.style.overflow = "";
+  setTimeout(() => { s.hidden = b.hidden = true; }, reduced ? 0 : 420);
+  lastFocus?.focus?.({ preventScroll:true }); startAuto();
+}
+
+/* ---------- show the cashier ---------- */
+let wake = null;
+function summary(d, c){
+  const T = UI[lang], out = [];
+  if (d.food) return out;
+  const size = SIZES.find(s => s.id === c.size);
+  out.push(`${size[lang]} ${size.oz} oz`);
+  if (c.milk && c.milk !== "full") out.push(T.milk[c.milk]);
+  if (c.sugar && c.sugar !== "reg") out.push(T.sugar[c.sugar]);
+  if (c.ice && c.ice !== "reg") out.push(T.ice[c.ice]);
+  if (c.shot) out.push(T.shot);
+  if (c.cream === false) out.push(T.noCream);
+  return out;
+}
+function openCashier(id, fromSheet){
+  const d = byId(id); if (!d) return;
+  const c = fromSheet && current?.id === id ? choice : defaults(d);
+  const size = SIZES.find(s => s.id === c.size);
+  const el = $("#cashier");
+  if (!fromSheet) lastFocus = document.activeElement;
+  el.innerHTML = `
+    <div class="tipbar">${ICON.cup}<span>${esc(t().tip)}</span></div>
+    <div class="inner">
+      <div class="hello">${esc(t().hello)}</div>
+      ${d.image ? photo(d, "cash-photo") : cupSVG(d, { pour:true })}
+      <div class="big" id="cashName" lang="en" dir="ltr">${esc(d.en)}</div>
+      <div class="big-ar" lang="ar" dir="rtl">${esc(d.ar)}</div>
+      <div class="mods"${d.food ? " hidden" : ""}>${summary(d, c).map(m => `<span>${esc(m)}</span>`).join("")}</div>
+      <div class="pos">${esc(t().posLabel)} · ${d.food ? "" : esc(size.id.toUpperCase()) + " · "}${esc(d.pos)}</div>
+    </div>
+    <button class="done" type="button" data-done>${esc(t().done)}</button>`;
+  el.hidden = false; stopAuto();
+  document.documentElement.style.overflow = "hidden";
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("open")));
+  setTimeout(() => el.querySelector("[data-done]").focus({ preventScroll:true }), 80);
+  try{ navigator.vibrate?.(18); }catch(e){}
+  try{ navigator.wakeLock?.request("screen").then(w => { wake = w; }).catch(() => {}); }catch(e){}
+  track("show_cashier", { drink:id, ...c });
+}
+function closeCashier(){
+  const el = $("#cashier");
+  if (el.hidden) return;
+  el.classList.remove("open");
+  setTimeout(() => { el.hidden = true; }, reduced ? 0 : 300);
+  try{ wake?.release(); }catch(e){} wake = null;
+  if ($("#sheet").hidden){ document.documentElement.style.overflow = ""; lastFocus?.focus?.({ preventScroll:true }); startAuto(); }
+  else $("#sheet [data-cashier]")?.focus({ preventScroll:true });
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("button"); if (!el) return;
+  if (el.closest("#stage")) userTook();
+  if (el.dataset.open) return openSheet(el.dataset.open);
+  if (el.dataset.cashier) return openCashier(el.dataset.cashier, !!el.dataset.keep);
+  if (el.hasAttribute("data-close")) return closeSheet();
+  if (el.hasAttribute("data-done")) return closeCashier();
+  if (el.id === "playBtn"){ paused = !paused; syncVideos(); return; }
+  if (el.dataset.stage) return goTo(active + (+el.dataset.stage));
+  if (el.dataset.go) return goTo(+el.dataset.go);
+  if (el.dataset.mood){ mood = el.dataset.mood; renderMoods(true); $(`[data-mood="${mood}"]`)?.focus({ preventScroll:true }); track("mood", { mood }); return; }
+  if (el.dataset.cat){ cat = el.dataset.cat; renderTabs(); renderMenu(true); $(`[data-cat="${cat}"]`)?.focus({ preventScroll:true }); return; }
+  if (el.dataset.step){
+    const rail = document.getElementById(el.dataset.for), rtl = document.documentElement.dir === "rtl";
+    rail.scrollBy({ left: (+el.dataset.step) * rail.clientWidth * .8 * (rtl ? -1 : 1), behavior: reduced ? "auto" : "smooth" }); return;
+  }
+  if (el.dataset.key){
+    const k = el.dataset.key, raw = el.dataset.val;
+    choice[k] = raw === "true" ? true : raw === "false" ? false : raw;
+    el.closest(".opts").querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", String(b === el))); return;
+  }
+  if ("vote" in el.dataset){
+    if (el.dataset.vote){ store.set("rewardsVote", el.dataset.vote); track("rewards_interest", { answer: el.dataset.vote }); }
+    else store.del("rewardsVote");
+    renderVote(); $("#voteRow button")?.focus({ preventScroll:true }); return;
+  }
+});
+$("#backdrop").addEventListener("click", closeSheet);
+$("#langBtn").addEventListener("click", () => { lang = lang === "en" ? "ar" : "en"; store.set("lang", lang); applyLang(); });
+$("#searchBtn").addEventListener("click", () => { $("#menu").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); setTimeout(() => $("#search").focus({ preventScroll:true }), reduced ? 0 : 500); });
+$("#search").addEventListener("input", e => { query = e.target.value; renderMenu(false); });
+["pointerdown","wheel","touchstart","keydown"].forEach(ev => $("#track").addEventListener(ev, userTook, { passive:true }));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape"){ if (!$("#cashier").hidden) closeCashier(); else closeSheet(); return; }
+  const rail = e.target.closest?.(".rail");
+  if (rail && (e.key === "ArrowRight" || e.key === "ArrowLeft")){
+    e.preventDefault(); rail.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * rail.clientWidth * .8, behavior: reduced ? "auto" : "smooth" });
+  }
+  if (e.target.closest?.("#stage") && (e.key === "ArrowRight" || e.key === "ArrowLeft")){
+    const rtl = document.documentElement.dir === "rtl";
+    goTo(active + ((e.key === "ArrowRight") !== rtl ? 1 : -1));
+  }
+  if (e.key === "Tab"){
+    const box = !$("#cashier").hidden ? $("#cashier") : !$("#sheet").hidden ? $("#sheet") : null;
+    if (!box) return;
+    const f = [...box.querySelectorAll("button, input")]; if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); }
+  }
+});
+document.addEventListener("visibilitychange", () => document.hidden ? stopAuto() : startAuto());
+/* section films play only while on screen */
+const filmIO = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target; if (reduced) return;
+  if (e.isIntersecting){ v.preload = "auto"; v.play()?.catch?.(() => {}); } else v.pause();
+}), { threshold: .35 });
+$$(".film-media").forEach(v => filmIO.observe(v));
+/* pause the stage film when it scrolls away */
+new IntersectionObserver(es => es.forEach(e => {
+  const v = $$(".slide video")[active]; if (!v) return;
+  if (e.isIntersecting && !paused) v.play()?.catch?.(() => {}); else v.pause();
+}), { threshold: .2 }).observe($("#stage"));
+addEventListener("resize", () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => { fit(); goTo(active, true); }, 150); });
+document.fonts?.ready.then(() => fit());
+
+applyLang(); startAuto();
+track("menu_open", { lang });
+</script>
+</body>
+</html>
